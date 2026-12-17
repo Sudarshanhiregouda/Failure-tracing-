@@ -10,3 +10,9 @@ management:
     web:
       exposure:
         include: health,info,metrics
+
+app:
+  # tenant:key pairs, comma separated. Required: the service will not start without one.
+  # Each key is its own tenant, so runs sent with one key are invisible to the others.
+  api-keys: ${APP_API_KEYS:}
+  max-request-size: ${APP_MAX_REQUEST_SIZE:2MB}

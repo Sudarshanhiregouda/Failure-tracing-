@@ -3,6 +3,7 @@ package io.failtrace.trace;
 import com.fasterxml.jackson.databind.JsonNode;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.util.List;
 
@@ -18,10 +19,10 @@ import java.util.List;
  * @param args   tool call arguments, for tool steps
  */
 public record Step(int id,
-                   @NotBlank String agent,
-                   @NotBlank String kind,
-                   String name,
-                   @NotNull List<Integer> inputs,
+                   @NotBlank @Size(max = 128) String agent,
+                   @NotBlank @Size(max = 32) String kind,
+                   @Size(max = 256) String name,
+                   @NotNull @Size(max = 1_000) List<@NotNull Integer> inputs,
                    JsonNode output,
                    JsonNode args,
                    String note) {

@@ -3,3 +3,6 @@ services:
     build: .
     ports:
       - "8080:8080"
+    environment:
+      # tenant:key pairs. The default is for local use only; set your own for anything shared.
+      APP_API_KEYS: ${APP_API_KEYS:-demo:local-dev-key-change-me}

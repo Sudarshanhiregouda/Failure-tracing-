@@ -6,10 +6,13 @@ import io.failtrace.trace.Lineage;
 import io.failtrace.trace.Run;
 import io.failtrace.trace.Step;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Random;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
 
 /** Ways to blame a step for a failed run, from positional baselines to lineage-aware checks. */
 public enum Method {
@@ -34,6 +37,9 @@ public enum Method {
         @Override
         public Attribution attribute(Run run) {
             List<Step> agentSteps = run.steps().stream().filter(s -> !Step.INPUT.equals(s.kind())).toList();
+            if (agentSteps.isEmpty()) {
+                return LAST_STEP.attribute(run).withReason("no agent steps; fell back to the last step");
+            }
             Step s = agentSteps.get(new Random(run.runId().hashCode()).nextInt(agentSteps.size()));
             return new Attribution(s.id(), s.agent(), "a random agent step");
         }
@@ -82,6 +88,17 @@ public enum Method {
     };
 
     public abstract Attribution attribute(Run run);
+
+    /** Reads a method name such as "lineage" or "last_step", with a message that lists the valid names. */
+    public static Method parse(String name) {
+        for (Method m : values()) {
+            if (m.name().equalsIgnoreCase(name)) {
+                return m;
+            }
+        }
+        throw new IllegalArgumentException("Unknown method '" + name + "'. Use one of: "
+                + Arrays.stream(values()).map(m -> m.name().toLowerCase(Locale.ROOT)).collect(Collectors.joining(", ")));
+    }
 
     private static Step firstAgentStep(Run run) {
         return run.steps().stream().filter(s -> !Step.INPUT.equals(s.kind())).findFirst()

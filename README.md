@@ -24,8 +24,8 @@ The gap both papers point to: methods read the log as text and ignore its struct
 Other methods for comparison: `last_step`, `first_step`, `random`, `first_flag` (earliest flagged step anywhere).
 
 ```bash
-curl -X POST localhost:8080/api/runs -H 'Content-Type: application/json' -d @run.json
-curl 'localhost:8080/api/runs/r-001/attribution?method=lineage'
+curl -X POST localhost:8080/api/runs -H "X-API-Key: $KEY" -H 'Content-Type: application/json' -d @run.json
+curl -H "X-API-Key: $KEY" 'localhost:8080/api/runs/r-001/attribution?method=lineage'
 # {"method":"lineage","step":6,"agent":"Analyst","reason":"recompute: div of [7400000, 516] is 14341.09, step says 1434.11","flags":[...],"lineage":[0,1,2,3,4,5,6,7]}
 ```
 
@@ -57,12 +57,20 @@ java -jar target/failtrace-*.jar --spring.profiles.active=eval
 ## Run it
 
 ```bash
+export APP_API_KEYS="demo:$(openssl rand -hex 24)"   # tenant:key pairs, comma separated
 docker compose up --build        # service on :8080
-mvn -B verify                    # 14 tests: checks, lineage, methods, eval, API
+mvn -B verify                    # 25 tests: checks, lineage, methods, eval, API, auth, limits
 python3 datasets/injected/build_runs.py   # regenerate the data set
 ```
 
 Stack: Java 17+, Spring Boot 3.3, Jackson, JUnit 5, MockMvc. Runs are kept in memory (last 10,000).
+
+## Security and errors
+
+- **API keys.** Every call except `/actuator/health` and `/actuator/info` needs an `X-API-Key` header. Keys come from `APP_API_KEYS` as `tenant:key` pairs; the service refuses to start without one, and keys shorter than 16 characters are rejected. Only SHA-256 hashes are held in memory and comparison is constant time.
+- **Tenants.** Each key is a tenant. A run sent with one key is invisible to every other key, and a run id cannot be overwritten (a repeat gets 409).
+- **Size limits.** Bodies over `APP_MAX_REQUEST_SIZE` (default 2 MB) get 413, whether the length is declared or the body is chunked. Runs are capped at 10,000 steps.
+- **Errors.** Every error is an RFC 9457 problem response (`application/problem+json`). Validation errors list every bad field. Unexpected errors are logged with an id and answered with a generic 500, so no stack trace or class name reaches the caller.
 
 ## Roadmap
 

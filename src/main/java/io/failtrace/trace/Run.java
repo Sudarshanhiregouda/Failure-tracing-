@@ -27,7 +27,10 @@ public record Run(@NotBlank @Size(max = 128) String runId,
             if (s.id() != i) {
                 throw new IllegalArgumentException("Step at position " + i + " has id " + s.id());
             }
-            for (int in : s.inputs()) {
+            for (Integer in : s.inputs()) {
+                if (in == null) {
+                    throw new IllegalArgumentException("Step " + i + " has a null input");
+                }
                 if (in < 0 || in >= i) {
                     throw new IllegalArgumentException("Step " + i + " uses step " + in + ", which is not an earlier step");
                 }
