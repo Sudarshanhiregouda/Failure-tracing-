@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: failtrace
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

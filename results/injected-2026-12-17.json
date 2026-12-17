@@ -1,0 +1,290 @@
+{
+  "runs" : 1000,
+  "methods" : {
+    "last_step" : {
+      "all" : {
+        "stepAccuracy" : 0.163,
+        "agentAccuracy" : 0.163,
+        "runs" : 1000
+      },
+      "visible" : {
+        "stepAccuracy" : 0.2325,
+        "agentAccuracy" : 0.2325,
+        "runs" : 701
+      },
+      "with noise" : {
+        "stepAccuracy" : 0.1759,
+        "agentAccuracy" : 0.1759,
+        "runs" : 489
+      },
+      "no noise" : {
+        "stepAccuracy" : 0.1507,
+        "agentAccuracy" : 0.1507,
+        "runs" : 511
+      },
+      "hidden" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.0,
+        "runs" : 299
+      },
+      "fault:arithmetic_error" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.0,
+        "runs" : 182
+      },
+      "fault:dropped_in_handoff" : {
+        "stepAccuracy" : 1.0,
+        "agentAccuracy" : 1.0,
+        "runs" : 163
+      },
+      "fault:misreported_tool_result" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.0,
+        "runs" : 161
+      },
+      "fault:stale_tool_data" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.0,
+        "runs" : 128
+      },
+      "fault:wrong_plan" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.0,
+        "runs" : 171
+      },
+      "fault:wrong_tool_argument" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.0,
+        "runs" : 195
+      }
+    },
+    "first_step" : {
+      "all" : {
+        "stepAccuracy" : 0.171,
+        "agentAccuracy" : 0.171,
+        "runs" : 1000
+      },
+      "visible" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.0,
+        "runs" : 701
+      },
+      "with noise" : {
+        "stepAccuracy" : 0.1636,
+        "agentAccuracy" : 0.1636,
+        "runs" : 489
+      },
+      "no noise" : {
+        "stepAccuracy" : 0.1781,
+        "agentAccuracy" : 0.1781,
+        "runs" : 511
+      },
+      "hidden" : {
+        "stepAccuracy" : 0.5719,
+        "agentAccuracy" : 0.5719,
+        "runs" : 299
+      },
+      "fault:arithmetic_error" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.0,
+        "runs" : 182
+      },
+      "fault:dropped_in_handoff" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.0,
+        "runs" : 163
+      },
+      "fault:misreported_tool_result" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.0,
+        "runs" : 161
+      },
+      "fault:stale_tool_data" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.0,
+        "runs" : 128
+      },
+      "fault:wrong_plan" : {
+        "stepAccuracy" : 1.0,
+        "agentAccuracy" : 1.0,
+        "runs" : 171
+      },
+      "fault:wrong_tool_argument" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.0,
+        "runs" : 195
+      }
+    },
+    "random" : {
+      "all" : {
+        "stepAccuracy" : 0.107,
+        "agentAccuracy" : 0.37,
+        "runs" : 1000
+      },
+      "visible" : {
+        "stepAccuracy" : 0.1127,
+        "agentAccuracy" : 0.388,
+        "runs" : 701
+      },
+      "with noise" : {
+        "stepAccuracy" : 0.1002,
+        "agentAccuracy" : 0.3395,
+        "runs" : 489
+      },
+      "no noise" : {
+        "stepAccuracy" : 0.1135,
+        "agentAccuracy" : 0.3992,
+        "runs" : 511
+      },
+      "hidden" : {
+        "stepAccuracy" : 0.0936,
+        "agentAccuracy" : 0.3278,
+        "runs" : 299
+      },
+      "fault:arithmetic_error" : {
+        "stepAccuracy" : 0.0769,
+        "agentAccuracy" : 0.0769,
+        "runs" : 182
+      },
+      "fault:dropped_in_handoff" : {
+        "stepAccuracy" : 0.092,
+        "agentAccuracy" : 0.092,
+        "runs" : 163
+      },
+      "fault:misreported_tool_result" : {
+        "stepAccuracy" : 0.1615,
+        "agentAccuracy" : 0.6894,
+        "runs" : 161
+      },
+      "fault:stale_tool_data" : {
+        "stepAccuracy" : 0.1328,
+        "agentAccuracy" : 0.6797,
+        "runs" : 128
+      },
+      "fault:wrong_plan" : {
+        "stepAccuracy" : 0.0643,
+        "agentAccuracy" : 0.0643,
+        "runs" : 171
+      },
+      "fault:wrong_tool_argument" : {
+        "stepAccuracy" : 0.1231,
+        "agentAccuracy" : 0.6769,
+        "runs" : 195
+      }
+    },
+    "first_flag" : {
+      "all" : {
+        "stepAccuracy" : 0.533,
+        "agentAccuracy" : 0.621,
+        "runs" : 1000
+      },
+      "visible" : {
+        "stepAccuracy" : 0.7603,
+        "agentAccuracy" : 0.8302,
+        "runs" : 701
+      },
+      "with noise" : {
+        "stepAccuracy" : 0.409,
+        "agentAccuracy" : 0.5337,
+        "runs" : 489
+      },
+      "no noise" : {
+        "stepAccuracy" : 0.6517,
+        "agentAccuracy" : 0.7045,
+        "runs" : 511
+      },
+      "hidden" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.1304,
+        "runs" : 299
+      },
+      "fault:arithmetic_error" : {
+        "stepAccuracy" : 0.7253,
+        "agentAccuracy" : 0.7253,
+        "runs" : 182
+      },
+      "fault:dropped_in_handoff" : {
+        "stepAccuracy" : 0.5767,
+        "agentAccuracy" : 0.5767,
+        "runs" : 163
+      },
+      "fault:misreported_tool_result" : {
+        "stepAccuracy" : 1.0,
+        "agentAccuracy" : 1.0,
+        "runs" : 161
+      },
+      "fault:stale_tool_data" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.3047,
+        "runs" : 128
+      },
+      "fault:wrong_plan" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.0,
+        "runs" : 171
+      },
+      "fault:wrong_tool_argument" : {
+        "stepAccuracy" : 0.7487,
+        "agentAccuracy" : 1.0,
+        "runs" : 195
+      }
+    },
+    "lineage" : {
+      "all" : {
+        "stepAccuracy" : 0.872,
+        "agentAccuracy" : 0.872,
+        "runs" : 1000
+      },
+      "visible" : {
+        "stepAccuracy" : 1.0,
+        "agentAccuracy" : 1.0,
+        "runs" : 701
+      },
+      "with noise" : {
+        "stepAccuracy" : 0.8609,
+        "agentAccuracy" : 0.8609,
+        "runs" : 489
+      },
+      "no noise" : {
+        "stepAccuracy" : 0.8826,
+        "agentAccuracy" : 0.8826,
+        "runs" : 511
+      },
+      "hidden" : {
+        "stepAccuracy" : 0.5719,
+        "agentAccuracy" : 0.5719,
+        "runs" : 299
+      },
+      "fault:arithmetic_error" : {
+        "stepAccuracy" : 1.0,
+        "agentAccuracy" : 1.0,
+        "runs" : 182
+      },
+      "fault:dropped_in_handoff" : {
+        "stepAccuracy" : 1.0,
+        "agentAccuracy" : 1.0,
+        "runs" : 163
+      },
+      "fault:misreported_tool_result" : {
+        "stepAccuracy" : 1.0,
+        "agentAccuracy" : 1.0,
+        "runs" : 161
+      },
+      "fault:stale_tool_data" : {
+        "stepAccuracy" : 0.0,
+        "agentAccuracy" : 0.0,
+        "runs" : 128
+      },
+      "fault:wrong_plan" : {
+        "stepAccuracy" : 1.0,
+        "agentAccuracy" : 1.0,
+        "runs" : 171
+      },
+      "fault:wrong_tool_argument" : {
+        "stepAccuracy" : 1.0,
+        "agentAccuracy" : 1.0,
+        "runs" : 195
+      }
+    }
+  }
+}
